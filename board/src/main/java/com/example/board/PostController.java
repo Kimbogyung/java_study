@@ -1,5 +1,7 @@
 package com.example.board;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 
 import java.util.List;
@@ -21,12 +23,12 @@ public class PostController {
 
     @GetMapping("/posts/{id}")
     public Post findById(@PathVariable Long id) {
-        return postRepository.findById(id).orElseThrow();
+        return postRepository.findById(id).orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
     @PutMapping("/posts/{id}")
     public Post update(@PathVariable Long id, @RequestBody Post request) {
-        Post post = postRepository.findById(id).orElseThrow();
+        Post post = postRepository.findById(id).orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND));
         post.update(request.getTitle(), request.getContent());
         return postRepository.save(post);
     }
